@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grams — Visual & Acoustic Stage</title>
+  <link rel="icon" type="image/x-icon" href="/favicon_io/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon_io/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon_io/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon_io/apple-touch-icon.png" />
+  <link rel="manifest" href="/favicon_io/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <canvas id="glCanvas" aria-hidden="true"></canvas>
+  <div id="particle-layer" aria-hidden="true"></div>
+
+  <header class="grams-header">
+    <div class="grams-header-inner">
+      <div class="grams-brand" aria-label="Grams">
+        <span class="grams-brand-text">GRAMS</span>
+      </div>
+
+      <div class="grams-controls-group">
+        <button id="gramophone-toggle-btn" type="button" class="grams-pill-btn is-active" aria-pressed="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 18.5H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.7" />
+            <path d="M8 18.5V12.5C8 11.1 9.1 10 10.5 10H12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M11.5 10.5L19.5 5.2C20.3 4.7 21.3 5.3 21.3 6.2V13.3C21.3 14.2 20.3 14.8 19.5 14.3L11.5 10.5Z" fill="var(--theme-c1)" />
+          </svg>
+          <span>Gramophone</span>
+        </button>
+
+        <span class="grams-nav-divider" aria-hidden="true"></span>
+
+        <div class="grams-seg" role="group" aria-label="Surface mode">
+          <button type="button" id="btnGrainy" class="grams-seg-btn is-active">Grainy</button>
+          <button type="button" id="btnLiquid" class="grams-seg-btn">Liquid</button>
+        </div>
+
+        <span class="grams-nav-divider" aria-hidden="true"></span>
+
+        <div class="grams-seg" role="group" aria-label="Liquid style">
+          <button type="button" id="btnChrome" class="grams-seg-btn is-active">Chrome</button>
+          <button type="button" id="btnSoft" class="grams-seg-btn">Soft</button>
+        </div>
+
+        <span class="grams-nav-divider" aria-hidden="true"></span>
+
+        <div class="grams-select-wrap">
+          <select id="themeSelect" aria-label="Color theme" class="grams-select">
+            <option value="thermal">Thermal</option>
+            <option value="chrome">Chrome</option>
+            <option value="acidLime">Acid Lime</option>
+            <option value="coral">Coral</option>
+            <option value="aura">Aura</option>
+          </select>
+          <svg class="grams-select-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="grams-main">
+    <section id="gramophone-card" class="grams-panel grams-card" aria-label="Grams Acoustic Gramophone">
+      <div class="grams-card-top">
+        <span id="gramophone-status-label" class="grams-status-label">GRAMOPHONE ♪ SPINNING</span>
+        <button id="close-gramophone-btn" type="button" class="grams-close-btn" aria-label="Hide gramophone">✕</button>
+      </div>
+
+      <button id="gramophone-stage-btn" type="button" class="grams-stage-btn" aria-label="Toggle gramophone spin and pause">
+        <svg id="gramophone-svg" viewBox="0 0 340 245" class="grams-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="hornAuraGlow" cx="50%" cy="50%" r="50%">
+              <stop id="auraStop1" offset="0%" stop-color="#C8F560" stop-opacity="0.28" />
+              <stop id="auraStop2" offset="55%" stop-color="#A6A9F6" stop-opacity="0.10" />
+              <stop offset="100%" stop-color="#121212" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="floatShadowGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#000000" stop-opacity="0.65" />
+              <stop offset="70%" stop-color="#000000" stop-opacity="0.30" />
+              <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F6E7B8" />
+              <stop offset="50%" stop-color="#C9A55C" />
+              <stop offset="100%" stop-color="#7A5C2A" />
+            </linearGradient>
+            <linearGradient id="goldSideGrad" x1="70" y1="0" x2="286" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#5A421C" />
+              <stop offset="30%" stop-color="#D9BE7A" />
+              <stop offset="45%" stop-color="#F1DFA6" />
+              <stop offset="70%" stop-color="#A8843E" />
+              <stop offset="100%" stop-color="#4A3515" />
+            </linearGradient>
+            <radialGradient id="goldBallGrad" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#FFF3C8" />
+              <stop offset="55%" stop-color="#C9A55C" />
+              <stop offset="100%" stop-color="#6B4F22" />
+            </linearGradient>
+            <linearGradient id="sculptHornGrad" x1="60" y1="128" x2="150" y2="34" gradientUnits="userSpaceOnUse">
+              <stop id="hornGrad1" offset="0%" stop-color="#5CE1E6" />
+              <stop id="hornGrad2" offset="38%" stop-color="#C8F560" />
+              <stop id="hornGrad3" offset="74%" stop-color="#F49B8C" />
+              <stop id="hornGrad4" offset="100%" stop-color="#A6A9F6" />
+            </linearGradient>
+            <linearGradient id="hornShadeGrad" x1="72" y1="57" x2="120" y2="133" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.38" />
+              <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0" />
+              <stop offset="100%" stop-color="#000000" stop-opacity="0.38" />
+            </linearGradient>
+            <radialGradient id="hornMouthDepth" cx="42%" cy="50%" r="62%">
+              <stop offset="0%" stop-color="#050608" />
+              <stop offset="62%" stop-color="#12151C" />
+              <stop id="hornMouthTint" offset="92%" stop-color="#F49B8C" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.75" />
+            </radialGradient>
+            <radialGradient id="centerLabelGrad" cx="40%" cy="35%" r="65%">
+              <stop id="labelGrad1" offset="0%" stop-color="#C8F560" />
+              <stop offset="55%" stop-color="#F49B8C" />
+              <stop offset="100%" stop-color="#A6A9F6" />
+            </radialGradient>
+            <linearGradient id="soundSideGrad" x1="224" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#6B4F22" />
+              <stop offset="35%" stop-color="#E6CC85" />
+              <stop offset="65%" stop-color="#9A7632" />
+              <stop offset="100%" stop-color="#4A3515" />
+            </linearGradient>
+          </defs>
+
+          <ellipse cx="130" cy="62" rx="82" ry="56" fill="url(#hornAuraGlow)" />
+          <ellipse cx="178" cy="229" rx="92" ry="7" fill="url(#floatShadowGrad)" />
+
+          <ellipse cx="178" cy="185" rx="108" ry="27" fill="url(#goldSideGrad)" stroke="rgba(0,0,0,0.5)" stroke-width="1" />
+          <rect x="70" y="176" width="216" height="9" fill="url(#goldSideGrad)" />
+          <ellipse cx="178" cy="176" rx="108" ry="27" fill="url(#goldGrad)" stroke="rgba(255,255,255,0.35)" stroke-width="1" />
+          <ellipse cx="178" cy="176" rx="103" ry="25.7" fill="#14110C" />
+
+          <g transform="translate(178 176) scale(1 0.25)">
+            <g id="record-rotor" class="rotor-spinning">
+              <circle r="98" fill="#0B0C10" stroke="rgba(255,255,255,0.12)" stroke-width="1" vector-effect="non-scaling-stroke" />
+              <circle r="90" stroke="rgba(255,255,255,0.09)" stroke-width="0.8" vector-effect="non-scaling-stroke" />
+              <circle r="82" stroke="rgba(255,255,255,0.10)" stroke-width="0.8" vector-effect="non-scaling-stroke" />
+              <circle r="74" stroke="rgba(255,255,255,0.08)" stroke-width="0.8" vector-effect="non-scaling-stroke" />
+              <circle r="66" stroke="rgba(255,255,255,0.10)" stroke-width="0.8" vector-effect="non-scaling-stroke" />
+              <circle r="58" stroke="rgba(255,255,255,0.07)" stroke-width="0.8" vector-effect="non-scaling-stroke" />
+              <circle r="50" stroke="rgba(255,255,255,0.09)" stroke-width="0.8" vector-effect="non-scaling-stroke" />
+              <circle r="42" stroke="rgba(255,255,255,0.07)" stroke-width="0.8" vector-effect="non-scaling-stroke" />
+              <path d="M0 0 L98 0 A98 98 0 0 1 69.3 69.3 Z" fill="rgba(255,255,255,0.07)" />
+              <path d="M0 0 L98 0 A98 98 0 0 1 69.3 69.3 Z" fill="rgba(255,255,255,0.07)" transform="rotate(180)" />
+              <circle r="28" fill="url(#centerLabelGrad)" stroke="rgba(255,255,255,0.45)" stroke-width="1" vector-effect="non-scaling-stroke" />
+              <line x1="12" y1="0" x2="26" y2="0" stroke="rgba(5,6,8,0.55)" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+              <circle r="3" fill="#050608" />
+              <rect x="80" y="-4" width="14" height="8" rx="3" fill="var(--theme-c1)" />
+              <rect x="-94" y="-4" width="14" height="8" rx="3" fill="rgba(255,255,255,0.5)" />
+            </g>
+          </g>
+
+          <path d="M96.4 166.5 A90 22.5 0 0 1 154.7 154.3" stroke="rgba(255,255,255,0.26)" stroke-width="1.5" stroke-linecap="round" />
+          <ellipse cx="178" cy="176" rx="3.6" ry="1.4" fill="#E2E8F0" />
+          <rect x="177.1" y="171.5" width="1.8" height="4.5" rx="0.9" fill="#CBD5E1" />
+
+          <path
+            d="M57.0 124.0 L56.9 120.8 L57.1 117.6 L57.6 114.4 L58.4 111.3 L59.3 108.3 L60.5 105.3 L62.0 102.3 L63.6 99.4 L65.4 96.5 L67.3 93.7 L69.4 90.9 L71.6 88.0 L73.9 85.1 L76.4 82.3 L78.9 79.3 L81.4 76.3 L84.0 73.3 L86.7 70.1 L89.3 66.8 L91.9 63.4 L94.5 59.9 L97.1 56.3 L99.5 52.4 L101.9 48.4 L104.1 44.2 L106.1 39.7 L107.8 35.0 L109.4 30.1 L150.6 93.9 L144.9 93.6 L139.4 93.5 L134.2 93.5 L129.2 93.6 L124.4 93.9 L119.9 94.2 L115.5 94.7 L111.4 95.3 L107.4 96.0 L103.6 96.8 L100.0 97.6 L96.5 98.6 L93.2 99.6 L90.1 100.7 L87.2 101.9 L84.5 103.2 L81.9 104.5 L79.6 106.0 L77.4 107.4 L75.5 109.0 L73.7 110.5 L72.1 112.2 L70.8 113.9 L69.6 115.7 L68.6 117.6 L67.9 119.6 L67.3 121.8 L67.0 124.0 Z"
+            fill="url(#sculptHornGrad)" stroke="rgba(255,255,255,0.5)" stroke-width="1.2" stroke-linejoin="round"
+          />
+          <path
+            d="M57.0 124.0 L56.9 120.8 L57.1 117.6 L57.6 114.4 L58.4 111.3 L59.3 108.3 L60.5 105.3 L62.0 102.3 L63.6 99.4 L65.4 96.5 L67.3 93.7 L69.4 90.9 L71.6 88.0 L73.9 85.1 L76.4 82.3 L78.9 79.3 L81.4 76.3 L84.0 73.3 L86.7 70.1 L89.3 66.8 L91.9 63.4 L94.5 59.9 L97.1 56.3 L99.5 52.4 L101.9 48.4 L104.1 44.2 L106.1 39.7 L107.8 35.0 L109.4 30.1 L150.6 93.9 L144.9 93.6 L139.4 93.5 L134.2 93.5 L129.2 93.6 L124.4 93.9 L119.9 94.2 L115.5 94.7 L111.4 95.3 L107.4 96.0 L103.6 96.8 L100.0 97.6 L96.5 98.6 L93.2 99.6 L90.1 100.7 L87.2 101.9 L84.5 103.2 L81.9 104.5 L79.6 106.0 L77.4 107.4 L75.5 109.0 L73.7 110.5 L72.1 112.2 L70.8 113.9 L69.6 115.7 L68.6 117.6 L67.9 119.6 L67.3 121.8 L67.0 124.0 Z"
+            fill="url(#hornShadeGrad)"
+          />
+          <path d="M67.1 117.2 L72.1 109.4 L80.2 102.6 L91.2 96.8 L104.9 91.9 L120.9 88.1 L144.9 85.0" stroke="rgba(0,0,0,0.30)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M65.1 116.6 L70.0 107.9 L77.9 100.2 L88.6 93.1 L101.6 86.6 L116.5 80.6 L137.4 73.5" stroke="rgba(0,0,0,0.30)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M63.1 116.0 L67.8 106.4 L75.7 97.7 L86.0 89.5 L98.3 81.4 L112.0 73.1 L130.0 62.0" stroke="rgba(0,0,0,0.30)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M61.1 115.5 L65.7 105.0 L73.4 95.2 L83.5 85.8 L95.1 76.2 L107.5 65.7 L122.6 50.5" stroke="rgba(0,0,0,0.30)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M59.2 114.9 L63.6 103.5 L71.2 92.8 L80.9 82.2 L91.8 70.9 L103.0 58.2 L115.1 39.0" stroke="rgba(0,0,0,0.30)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M63.4 107.0 L70.4 96.8 L79.8 86.9 L90.9 76.8 L102.8 65.7 L111.6 56.5" stroke="rgba(255,255,255,0.42)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+
+          <ellipse cx="130" cy="62" rx="21" ry="38" transform="rotate(-32.9 130 62)" fill="url(#hornMouthDepth)" stroke="url(#goldGrad)" stroke-width="2.4" />
+          <ellipse cx="126.8" cy="64.1" rx="14" ry="30" transform="rotate(-32.9 126.8 64.1)" fill="#060709" opacity="0.9" />
+
+          <path d="M62 124 L62 134 C62 148 72 156 88 156" stroke="#3A2A10" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M62 124 L62 134 C62 148 72 156 88 156" stroke="url(#goldGrad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="62" cy="125" rx="7.5" ry="2.8" fill="url(#goldGrad)" stroke="#3A2A10" stroke-width="0.9" />
+          <ellipse cx="62" cy="134" rx="6.5" ry="2.4" fill="url(#goldGrad)" stroke="#3A2A10" stroke-width="0.9" />
+
+          <g id="tonearm-assembly" class="tonearm-engaged">
+            <g id="arm-shadow" opacity="0.34" transform="translate(3 7)">
+              <path d="M92.2 153.8 L138.0 157.5 L184.3 162.7 L226.7 172.4 L225.3 176.6 L183.6 167.0 L137.7 161.9 L91.8 158.2 Z" fill="#000" />
+              <ellipse cx="233" cy="177" rx="8" ry="3.4" fill="#000" />
+            </g>
+            <path d="M92.2 153.8 L138.0 157.5 L184.3 162.7 L226.7 172.4 L225.3 176.6 L183.6 167.0 L137.7 161.9 L91.8 158.2 Z" fill="#3A2A10" stroke="#3A2A10" stroke-width="1.1" stroke-linejoin="round" />
+            <path d="M92.2 153.8 L138.0 157.5 L184.3 162.7 L226.7 172.4 L225.3 176.6 L183.6 167.0 L137.7 161.9 L91.8 158.2 Z" fill="url(#goldGrad)" />
+            <path d="M92.2 154.3 L138.0 158.0 L184.2 163.2 L226.5 172.9 L226.3 173.6 L184.1 163.9 L137.9 158.7 L92.1 155.0 Z" fill="#FFF6D6" opacity="0.9" />
+            <ellipse cx="100.2" cy="156.8" rx="2" ry="4.4" transform="rotate(5.1 100.2 156.8)" fill="url(#goldGrad)" stroke="#3A2A10" stroke-width="0.9" />
+            <path d="M232 181 L237 190.5" stroke="#3A2A10" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M232 181 L237 190.5" stroke="#E5E7EB" stroke-width="1.1" stroke-linecap="round" />
+            <ellipse cx="226" cy="174.5" rx="2" ry="3.6" fill="url(#goldGrad)" stroke="#3A2A10" stroke-width="0.9" />
+            <ellipse cx="232" cy="178.6" rx="8" ry="3.3" fill="#5A421C" stroke="#3A2A10" stroke-width="0.9" />
+            <rect x="224" y="174.8" width="16" height="3.8" fill="url(#soundSideGrad)" />
+            <path d="M224 174.8 L224 178.6 M240 174.8 L240 178.6" stroke="#3A2A10" stroke-width="0.9" />
+            <ellipse cx="232" cy="174.8" rx="8" ry="3.3" fill="url(#goldGrad)" stroke="#3A2A10" stroke-width="0.9" />
+            <ellipse cx="232" cy="174.8" rx="5.2" ry="2.1" fill="#3A2A10" />
+            <ellipse cx="232" cy="174.4" rx="2.8" ry="1.1" fill="#E2E8F0" />
+            <path d="M226.5 173.3 Q229 171.9 232 171.8" stroke="rgba(255,255,255,0.55)" stroke-width="0.8" stroke-linecap="round" />
+          </g>
+
+          <ellipse cx="85.5" cy="156" rx="2.4" ry="5.4" fill="url(#goldGrad)" stroke="#3A2A10" stroke-width="0.9" />
+          <circle cx="92" cy="156" r="7.5" fill="url(#goldBallGrad)" stroke="#3A2A10" stroke-width="1" />
+          <circle cx="89.6" cy="153.4" r="1.9" fill="#FFFBE6" opacity="0.85" />
+        </svg>
+      </button>
+
+      <div class="grams-caption">
+        <p id="gramophone-title" class="grams-caption-title">Grams Acoustic Stage</p>
+        <p id="gramophone-subcaption" class="grams-caption-sub">Spinning ♪ Click gramophone to pause</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="grams-dock-wrapper">
+    <div id="unified-dock" class="grams-panel grams-dock">
+      <div class="grams-dock-header">
+        <div class="grams-dock-state">
+          <div class="grams-dock-icon" id="dock-icon" title="Play / Pause">
+            <svg id="dock-icon-svg" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" /></svg>
+          </div>
+          <div class="grams-dock-text">
+            <div class="grams-marquee-container" id="dock-marquee-container">
+              <span class="grams-marquee-content" id="dock-title">Ready to Play</span>
+            </div>
+            <span class="grams-dock-subtitle" id="dock-subtitle">Tap Load to pick a track</span>
+          </div>
+        </div>
+
+        <div class="grams-dock-actions">
+          <button id="dock-source-btn" class="grams-dock-btn">Load</button>
+          <button id="dock-player-btn" class="grams-dock-btn grams-dock-btn-ghost" style="display: none;">Player</button>
+          <button id="dock-close-btn" class="grams-dock-btn grams-dock-btn-ghost" style="display: none;">Close</button>
+        </div>
+      </div>
+
+      <div id="dock-source-drawer" class="grams-dock-drawer">
+        <div class="grams-source-tabs" role="tablist" aria-label="Audio source">
+          <button type="button" id="tab-link" class="grams-source-tab is-selected">Link</button>
+          <button type="button" id="tab-file" class="grams-source-tab">Local File</button>
+        </div>
+
+        <div id="panel-link" class="grams-source-panel is-selected">
+          <div class="grams-input-row">
+            <input type="text" id="music-url-input" class="grams-input" placeholder="YouTube, SoundCloud, Spotify, or .mp3 link" />
+            <button type="button" id="load-link-btn" class="grams-dock-btn">Load</button>
+          </div>
+        </div>
+
+        <div id="panel-file" class="grams-source-panel">
+          <button type="button" id="upload-dropzone-btn" class="grams-upload-dropzone">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0l-4 4m4-4l4 4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+            </svg>
+            <span>Choose audio file from device</span>
+          </button>
+          <input type="file" id="music-file-input" class="grams-file-input" accept="audio/*" />
+        </div>
+      </div>
+
+      <div id="dock-player-drawer" class="grams-dock-drawer">
+        <div id="dock-player-section" class="grams-player-container">
+          <div id="media-player-content"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
